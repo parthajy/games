@@ -4,129 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aangan Games</title>
-<meta name="description" content="Classic Indian games in 3D, free in the browser: Moksha Patam (snakes and ladders) on a giant courtyard board and Ludo on a block-printed cloth board, with Snake and a falling-blocks game coming next.">
+<meta name="description" content="Moksha Patam (snakes and ladders) and Chaupar Ludo, two classic Indian board games in 3D. Free in the browser, on one device or online with a friend.">
 <meta property="og:title" content="Aangan Games">
-<meta property="og:description" content="Classic Indian games in 3D, free in the browser. Play Moksha Patam (snakes and ladders) and Chaupar Ludo with friends or the computer.">
+<meta property="og:description" content="Moksha Patam and Chaupar Ludo in 3D. Free in the browser, on one device or online with a friend.">
 <meta property="og:image" content="https://parthajy.github.io/games/snakes/cover.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#160d07;--wood:#24150b;--ink:#f6ead2;--mute:#c8b38e;--brass:#dcad4a;--red:#b3262a;--line:rgba(220,173,74,.28)}
+:root{color-scheme:light;--ink:#17130f;--mute:#625a52;--line:#e6e0d8;--acc:#b3261e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-nav{display:flex;align-items:center;gap:16px;height:64px}
-.logo{font-family:'Yatra One',serif;font-size:26px;color:var(--brass);text-decoration:none;margin-right:auto}
-nav a:not(.logo){text-decoration:none;color:var(--mute);font-weight:600}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;height:60px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+nav a:not(.logo){text-decoration:none;color:var(--mute);font-weight:500}
 nav a:not(.logo):hover{color:var(--ink)}
-.hero{background:radial-gradient(ellipse at 70% 40%,#3a210f 0,var(--bg) 70%);border-bottom:1px solid var(--line)}
-.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:36px 0 64px}
-h1{font-family:'Yatra One',serif;font-weight:400;font-size:52px;line-height:1.05;margin:0 0 16px;color:var(--brass)}
-.lede{font-size:19px;color:var(--mute);margin:0 0 28px;max-width:34em}
-.btn{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;color:#2a1a06;background:linear-gradient(#f0cf7a,#c7922f);box-shadow:inset 0 -3px 0 rgba(90,55,10,.45),0 6px 20px rgba(0,0,0,.45)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--brass)}
-.btn:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.shot{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-1.2deg)}
-.shot img{display:block;width:100%;height:auto}
-.feats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;color:var(--ink);font-size:15px}
-.feats li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
-h2{font-family:'Yatra One',serif;font-weight:400;font-size:36px;line-height:1.1;margin:0 0 6px;color:var(--ink)}
-.sec{padding:56px 0}
-.sub{color:var(--mute);margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.card{display:flex;flex-direction:column;background:var(--wood);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none}
-a.card:hover{border-color:var(--brass)}
-.art{aspect-ratio:16/10;background:#1a0f08;display:grid;place-items:center;overflow:hidden}
-.art img{width:100%;height:100%;object-fit:cover}
-.art svg{width:78%;height:78%}
-.body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
-.body h3{margin:0;font-size:21px}
-.body p{margin:0;color:var(--mute);font-size:15px}
-.tag{align-self:flex-start;margin-top:10px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#3a2512;color:var(--mute)}
-.tag.live{background:var(--brass);color:#2a1a06}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
-.how div{border-top:3px solid var(--red);padding-top:12px}
-.how b{display:block;font-size:18px;margin-bottom:4px}
-.how p{margin:0;color:var(--mute);font-size:15px}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
-@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr);padding-top:12px}h1{font-size:40px}.shot{transform:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.intro{padding:56px 0 40px}
+h1{font-weight:800;font-size:48px;line-height:1.05;letter-spacing:-.025em;margin:0 0 16px;max-width:15em}
+.intro p{margin:0;max-width:36em;color:var(--mute);font-size:19px}
+.game{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
+.game.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.game.flip .pic{order:2}
+.pic{display:block;border-radius:8px;overflow:hidden;background:#eee}
+.pic img{display:block;width:100%;height:auto}
+h2{font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0 0 4px}
+.kind{margin:0 0 14px;color:var(--acc);font-weight:700;font-size:15px}
+.game p{margin:0 0 18px;color:var(--mute)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 24px;font-size:15px}
+dt{color:var(--mute)}
+dd{margin:0}
+.play{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+.play:hover{background:#952019}
+.play:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.far{border-top:1px solid var(--line);padding:40px 0 48px}
+.far h3{font-size:20px;margin:0 0 8px}
+.far p{margin:0;max-width:44em;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--mute);font-size:14px}
+@media(max-width:820px){
+ h1{font-size:36px}
+ .intro{padding:36px 0 28px}
+ .game,.game.flip{grid-template-columns:minmax(0,1fr);gap:20px;padding:28px 0}
+ .game.flip .pic{order:0}
+}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <nav><a class="logo" href="./">Aangan</a><a href="#games">Games</a><a href="snakes/">Moksha Patam</a><a href="ludo/">Ludo</a></nav>
-    <div class="hgrid">
-      <div>
-        <h1>The games of every Indian courtyard, in 3D</h1>
-        <p class="lede">Ludo on a block-printed cloth board, with lacquered wooden pawns and a brass die thrown by hand. Snakes and ladders on a giant courtyard board, where the players themselves walk the squares, climb the ladders and ride the cobras down. It's free in the browser, on phones and laptops, and there's nothing to install.</p>
-        <div class="cta"><a class="btn" href="snakes/">Play Moksha Patam</a><a class="btn alt" href="ludo/">Play Chaupar Ludo</a></div>
-        <ul class="feats"><li>Play with friends online</li><li>Play against the computer</li><li>Pass and play on one device</li></ul>
-      </div>
-      <a class="shot" href="snakes/" aria-label="Play Moksha Patam"><img src="snakes/cover.jpg" width="1200" height="630" alt="A giant snakes and ladders board in a courtyard, with characters climbing painted ladders past cobras"></a>
-    </div>
-  </div>
-</header>
+<header><div class="wrap"><nav><a class="logo" href="./">Aangan</a><a href="snakes/">Moksha Patam</a><a href="ludo/">Ludo</a></nav></div></header>
 
-<main>
-  <section class="sec" id="games">
-    <div class="wrap">
-      <h2>Games</h2>
-      <p class="sub">Two games are ready to play, and more classics are on the way.</p>
-      <div class="grid">
-        <a class="card" href="ludo/">
-          <div class="art"><img src="ludo/cover.jpg" alt="" loading="lazy"></div>
-          <div class="body"><h3>Chaupar Ludo</h3><p>Two to four players. Roll a six to leave home and race all four pawns to the centre.</p><span class="tag live">Play now</span></div>
-        </a>
-        <a class="card" href="snakes/">
-          <div class="art"><img src="snakes/cover.jpg" alt="" loading="lazy"></div>
-          <div class="body"><h3>Moksha Patam</h3><p>The original snakes and ladders on a giant courtyard board. Ladders of virtue lift you up, and snakes of vice carry you down.</p><span class="tag live">Play now</span></div>
-        </a>
-        <div class="card">
-          <div class="art"><svg viewBox="0 0 160 100" aria-hidden="true">
-            <rect x="52" y="4" width="56" height="94" rx="16" fill="#2c3a4a" stroke="#0e141b" stroke-width="2"/>
-            <rect x="60" y="16" width="40" height="32" rx="3" fill="#a9c27a"/>
-            <g fill="#2b3a1c"><rect x="64" y="38" width="4" height="4"/><rect x="68" y="38" width="4" height="4"/><rect x="72" y="38" width="4" height="4"/><rect x="72" y="34" width="4" height="4"/><rect x="72" y="30" width="4" height="4"/><rect x="76" y="30" width="4" height="4"/><rect x="80" y="30" width="4" height="4"/><rect x="90" y="22" width="4" height="4"/></g>
-            <g fill="#54677b"><rect x="62" y="56" width="10" height="7" rx="2"/><rect x="75" y="56" width="10" height="7" rx="2"/><rect x="88" y="56" width="10" height="7" rx="2"/><rect x="62" y="67" width="10" height="7" rx="2"/><rect x="75" y="67" width="10" height="7" rx="2"/><rect x="88" y="67" width="10" height="7" rx="2"/><rect x="62" y="78" width="10" height="7" rx="2"/><rect x="75" y="78" width="10" height="7" rx="2"/><rect x="88" y="78" width="10" height="7" rx="2"/></g>
-          </svg></div>
-          <div class="body"><h3>Saanp</h3><p>The classic snake game on a well-worn keypad phone, sitting on a tea-stall counter.</p><span class="tag">Coming soon</span></div>
-        </div>
-        <div class="card">
-          <div class="art"><svg viewBox="0 0 160 100" aria-hidden="true">
-            <rect x="50" y="4" width="60" height="92" rx="4" fill="#2a170b" stroke="#6e4a22" stroke-width="2"/>
-            <g stroke="#5b3b22" stroke-width="1">
-              <rect x="56" y="78" width="12" height="12" fill="#f0e0b0"/><rect x="68" y="78" width="12" height="12" fill="#f0e0b0"/><rect x="80" y="78" width="12" height="12" fill="#e9a6b6"/><rect x="92" y="78" width="12" height="12" fill="#e9a6b6"/>
-              <rect x="56" y="66" width="12" height="12" fill="#9fcf8f"/><rect x="80" y="66" width="12" height="12" fill="#f2c14e"/><rect x="92" y="66" width="12" height="12" fill="#f2c14e"/>
-              <rect x="56" y="54" width="12" height="12" fill="#9fcf8f"/><rect x="68" y="54" width="12" height="12" fill="#9fcf8f"/>
-              <rect x="68" y="16" width="12" height="12" fill="#e9a6b6"/><rect x="80" y="16" width="12" height="12" fill="#e9a6b6"/><rect x="80" y="28" width="12" height="12" fill="#e9a6b6"/>
-            </g>
-            <g fill="#c9a24a"><circle cx="71" cy="21" r="1.2"/><circle cx="86" cy="33" r="1.2"/><circle cx="62" cy="83" r="1.2"/></g>
-          </svg></div>
-          <div class="body"><h3>Mithai Drop</h3><p>A falling-blocks puzzle made of barfi, kaju katli and jalebi pieces. Fill a row to clear it.</p><span class="tag">Coming soon</span></div>
-        </div>
-      </div>
+<main class="wrap">
+  <section class="intro">
+    <h1>Snakes and ladders and Ludo, the way we played them at home</h1>
+    <p>Two classic Indian board games, built in 3D for the browser. Play on one phone, against the computer, or online with a friend in another city. Nothing to install, no sign-up.</p>
+  </section>
+
+  <section class="game">
+    <a class="pic" href="snakes/" aria-label="Play Moksha Patam"><img src="snakes/cover.jpg" width="1280" height="800" alt="A giant snakes and ladders board in a courtyard, with painted cobras, arched ladders and named characters standing on the squares"></a>
+    <div>
+      <h2>Moksha Patam</h2>
+      <p class="kind">Snakes and ladders</p>
+      <p>The original version of snakes and ladders, played on a giant board in a palace courtyard. Your character walks the squares, climbs the ladders of virtue and rides the snakes of vice down to their tails.</p>
+      <dl><dt>Players</dt><dd>2 to 4, people or computer</dd><dt>Board</dt><dd>12 ladders, 14 snakes</dd><dt>Play</dt><dd>One device or online</dd></dl>
+      <a class="play" href="snakes/">Play Moksha Patam</a>
     </div>
   </section>
 
-  <section class="sec" style="padding-top:0">
-    <div class="wrap">
-      <h2>Playing with friends</h2>
-      <p class="sub">There are no accounts and no downloads.</p>
-      <div class="how">
-        <div><b>Open a game</b><p>Open Moksha Patam or Chaupar Ludo and choose "Online with friends".</p></div>
-        <div><b>Share the room code</b><p>Send the code to your friends. They open the same page and type it in.</p></div>
-        <div><b>Pick colours and play</b><p>Everyone taps a colour, and the computer can play any colours left empty. The first person in the room hosts it, so they keep the page open.</p></div>
-      </div>
+  <section class="game flip">
+    <a class="pic" href="ludo/" aria-label="Play Chaupar Ludo"><img src="ludo/cover.jpg" width="1280" height="800" alt="A Ludo board on a wooden table, with a hand wearing glass bangles rolling a brass die"></a>
+    <div>
+      <h2>Chaupar Ludo</h2>
+      <p class="kind">Ludo</p>
+      <p>Ludo on a block-printed cloth board with lacquered wooden pawns. A hand reaches in, shakes the brass die and throws it. Roll a six to come out, and capture anyone in your way.</p>
+      <dl><dt>Players</dt><dd>2 to 4, people or computer</dd><dt>Rules</dt><dd>Standard Ludo with safe squares</dd><dt>Play</dt><dd>One device or online</dd></dl>
+      <a class="play" href="ludo/">Play Chaupar Ludo</a>
     </div>
+  </section>
+
+  <section class="far">
+    <h3>Playing with someone far away</h3>
+    <p>Open a game, choose "Online with friends" and join a room. Send the room code to your friend, and they open the same game and type it in. The person who creates the room keeps the page open until the game ends. If a connection fails on mobile data, try Wi-Fi.</p>
   </section>
 </main>
 
-<footer><div class="wrap">Aangan Games. Free browser games built with Three.js. Everything you see, from the wood and cloth to the brass and sound, is generated in code.</div></footer>
+<footer><div class="wrap">Aangan Games. Free to play in any modern browser.</div></footer>
 </body>
 </html>

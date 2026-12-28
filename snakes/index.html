@@ -7,68 +7,70 @@
 <meta name="claude:search" content="A 3D snakes and ladders game played on a giant board in a sunny palace courtyard. Life-size characters hop from square to square, climb painted arch ladders and ride giant cobras down, while kites fly overhead. Play on one device, against the computer, or online with friends. Also known as Moksha Patam, Saanp Seedi or Chutes and Ladders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Yatra+One&family=Mukta:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1b0f2e;--ink:#fff6e6;--mute:#e7cfe9;--gold:#ffc23d;--panel:rgba(38,16,58,.86);--line:rgba(255,194,61,.35)}
+:root{color-scheme:light;--bg:#f2ede6;--ink:#1d1915;--mute:#6e645b;--acc:#b3261e;--panel:rgba(255,255,255,.95);--line:#e4dcd2;--soft:#f1ece5}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
-claude-header{display:flex;align-items:center;gap:4px;height:36px;padding:0 8px 0 14px;background:#140a22;border-bottom:1px solid var(--line);font-size:14px;flex:none;--claude-color:var(--ink);--claude-background:transparent;--claude-height:28px;--claude-font-family:Mukta,system-ui,sans-serif}
-.logo{font-family:'Yatra One',serif;font-size:19px;color:var(--gold);white-space:nowrap}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+claude-header{display:flex;align-items:center;gap:4px;height:36px;padding:0 8px 0 14px;background:#fff;border-bottom:1px solid var(--line);font-size:14px;flex:none;--claude-color:var(--ink);--claude-background:transparent;--claude-height:28px;--claude-font-family:'Schibsted Grotesk',system-ui,sans-serif}
+.logo{font-weight:800;font-size:16px;white-space:nowrap}
 .hlink{color:var(--mute);text-decoration:none;padding:0 10px;height:28px;display:inline-flex;align-items:center;border-radius:6px;margin-right:auto}
-.hlink:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 claude-header button{white-space:nowrap;height:28px;border:0;background:transparent;color:var(--ink);font:inherit;padding:0 10px;border-radius:6px;cursor:pointer}
-claude-header button:hover{background:rgba(255,255,255,.1)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+claude-header button:hover,.hlink:hover{background:var(--soft);color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 main{position:relative;flex:1;min-height:0}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#loading{position:absolute;inset:0;display:grid;place-items:center;font-family:'Yatra One',serif;font-size:24px;color:var(--gold);background:var(--bg)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--ink);background:var(--bg)}
 #players{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-.pc{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;background:var(--panel);border:2px solid transparent;border-radius:999px;font-size:14px}
+.pc{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;background:var(--panel);border:2px solid transparent;border-radius:999px;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .pc i{width:18px;height:18px;border-radius:50%;background:var(--c)}
-.pc em{font-style:normal;font-weight:700;color:var(--gold);min-width:2ch;text-align:right}
+.pc em{font-style:normal;font-weight:700;color:var(--mute);letter-spacing:1px}
+.pc em b{color:var(--acc)}
 .pc.turn{border-color:var(--c)}
-#dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 14px;background:var(--panel);border:2px solid var(--line);border-radius:999px;width:max-content;max-width:calc(100% - 24px)}
+.pc.done{opacity:.6}
+#dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 14px;background:var(--panel);border:2px solid var(--line);border-radius:16px;width:max-content;max-width:calc(100% - 24px);box-shadow:0 6px 24px rgba(0,0,0,.16)}
 #dock[hidden]{display:none}
 #dock p{margin:0;display:flex;flex-direction:column;line-height:1.25}
 #msg{font-size:16px}
-#hint{font-size:14px;color:var(--gold);font-weight:600}
+#hint{font-size:14px;color:var(--acc);font-weight:600}
 #hint:empty{display:none}
 #face{width:42px;height:42px;flex:none}
 #face svg{display:block;width:100%;height:100%}
-.gold{height:48px;min-width:112px;padding:0 22px;border:0;border-radius:999px;font:700 17px Mukta,sans-serif;color:#3a1a00;background:linear-gradient(#ffe07a,#f5a516);box-shadow:inset 0 -3px 0 rgba(150,70,0,.45),0 4px 14px rgba(0,0,0,.35);cursor:pointer}
-.gold:disabled{filter:grayscale(.6) brightness(.7);cursor:default}
-.modal{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,6,30,.45);padding:16px;overflow:auto}
+.gold{height:48px;min-width:112px;padding:0 22px;border:0;border-radius:10px;font:700 17px 'Schibsted Grotesk',sans-serif;color:#fff;background:var(--acc);cursor:pointer}
+.gold:hover{background:#962019}
+.gold:disabled{background:#dcd4ca;color:#7c7268;cursor:default}
+.modal{position:absolute;inset:0;display:grid;place-items:center;background:rgba(60,45,30,.22);padding:16px;overflow:auto}
 .modal[hidden]{display:none}
-.card{width:min(560px,100%);background:#2a1242;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-h1,h2{font-family:'Yatra One',serif;font-weight:400;line-height:1.05;margin:0 0 8px;color:var(--gold)}
-h1{font-size:46px}h2{font-size:34px}
+.card{width:min(540px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 24px 70px rgba(40,25,10,.22)}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+h1{font-size:40px}h2{font-size:32px}
 .lede{margin:0 0 18px;color:var(--mute)}
-.tabs{display:flex;gap:4px;padding:4px;background:#1a0b2a;border-radius:12px;margin-bottom:16px}
-.tabs button{flex:1;height:44px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 15px Mukta,sans-serif;cursor:pointer}
-.tabs button.on{background:#4a2470;color:var(--ink)}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:10px;margin-bottom:16px}
+.tabs button{flex:1;height:44px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:600 15px 'Schibsted Grotesk',sans-serif;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .seat{display:flex;align-items:center;gap:10px;padding:6px 0;flex-wrap:wrap}
 .seat>i{width:22px;height:22px;border-radius:50%;background:var(--c);flex:none}
 .seat>b{width:64px;font-weight:600}
-.seat .nm{flex:1 1 100%;height:40px;margin:2px 0 4px 32px;padding:0 12px;border:1px solid var(--line);background:#1a0b2a;color:var(--ink);border-radius:10px;font:16px Mukta,sans-serif;width:auto}
-.seg{display:flex;gap:2px;background:#1a0b2a;border-radius:10px;padding:3px;margin-left:auto}
-.seg button{height:38px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:600 14px Mukta,sans-serif;cursor:pointer}
-.seg button.on{background:var(--gold);color:#3a1a00}
+.seat .nm{flex:1 1 100%;height:40px;margin:2px 0 4px 32px;padding:0 12px;border:1px solid #d6ccc0;border-radius:8px;font:16px 'Schibsted Grotesk',sans-serif;width:auto;background:#fff;color:var(--ink)}
+.seg{display:flex;gap:2px;background:var(--soft);border-radius:9px;padding:3px;margin-left:auto}
+.seg button{height:38px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--mute);font:600 14px 'Schibsted Grotesk',sans-serif;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:10px 0}
 .row>*{flex:1 1 140px}
 label{display:block;font-size:14px;color:var(--mute)}
-input[type=text]{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#1a0b2a;color:var(--ink);font:16px Mukta,sans-serif}
-.ghost{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 15px Mukta,sans-serif;cursor:pointer}
+input[type=text]{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;border:1px solid #d6ccc0;border-radius:8px;background:#fff;color:var(--ink);font:16px 'Schibsted Grotesk',sans-serif}
+.ghost{height:44px;padding:0 16px;border:1px solid #d6ccc0;border-radius:10px;background:#fff;color:var(--ink);font:600 15px 'Schibsted Grotesk',sans-serif;cursor:pointer}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .acts .gold{flex:1}
 .chk{display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--ink)}
-.chk input{width:20px;height:20px;accent-color:var(--gold)}
-.seatBtn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:6px 0;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:#1a0b2a;color:var(--ink);font:15px Mukta,sans-serif;text-align:left;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.seatBtn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:6px 0;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:15px 'Schibsted Grotesk',sans-serif;text-align:left;cursor:pointer}
 .seatBtn i{width:20px;height:20px;border-radius:50%;background:var(--c);flex:none}
-.seatBtn.mine{border-color:var(--gold);background:#3b1b5a}
+.seatBtn.mine{border-color:var(--acc);background:#fbefed}
 .seatBtn:disabled{cursor:default;opacity:.85}
 .note{font-size:14px;color:var(--mute);margin:8px 0}
-.err{color:#ffab9e}
+.err{color:var(--acc)}
 details{margin-top:18px;color:var(--mute);font-size:15px}
 summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px}
 details ul{padding-left:20px;margin:6px 0}
@@ -76,17 +78,18 @@ details ul{padding-left:20px;margin:6px 0}
 #rank li{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:18px}
 #rank i{width:20px;height:20px;border-radius:50%;background:var(--c)}
 @media(max-width:640px){
- .hlink{display:none}.logo{margin-right:auto;font-size:16px}
+ .hlink{display:none}.logo{margin-right:auto}
  claude-header{padding-left:10px}claude-header button{padding:0 7px;font-size:13px}
  #players{flex-direction:row;flex-wrap:wrap;right:10px;left:10px;top:8px;gap:4px}
  .pc{padding:3px 9px 3px 4px;font-size:13px}
  #dock{bottom:10px;width:calc(100% - 20px);justify-content:space-between;padding-left:10px}
  #face{width:34px;height:34px}
  #msg{font-size:15px}
- h1{font-size:38px}
+ h1{font-size:34px}
  .card{padding:20px}
  .seg{margin-left:0;width:100%}.seg button{flex:1}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
