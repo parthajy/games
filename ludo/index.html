@@ -1081,9 +1081,10 @@ if (use){
 } else { $('onNote').textContent='Friends open this page, enter the same room code and join. The first person to join hosts the room.'; $('joinBox').hidden=false; }
 
 /* ================= loop ================= */
-function loop(now){
+function loop(){
   requestAnimationFrame(loop);
-  for (const tw of tweens){ const t=Math.min(1,(now-tw.t0)/tw.ms); tw.fn(t); if (t>=1){ tweens.delete(tw); tw.res(); } }
+  const now=performance.now();
+  for (const tw of tweens){ const t=Math.max(0,Math.min(1,(now-tw.t0)/tw.ms)); tw.fn(t); if (t>=1){ tweens.delete(tw); tw.res(); } }
   const pulse=.5+.5*Math.sin(now*.006);
   for (let c=0;c<4;c++) for (let k=0;k<4;k++){
     const o=P[c][k], on=hl.has(c*4+k);

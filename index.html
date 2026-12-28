@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aangan Games</title>
-<meta name="description" content="Classic Indian games in 3D, free in the browser. Ludo on a block-printed cloth board, with Snakes and Ladders, Snake and a falling-blocks game coming next.">
+<meta name="description" content="Classic Indian games in 3D, free in the browser: Moksha Patam (snakes and ladders) on a giant courtyard board and Ludo on a block-printed cloth board, with Snake and a falling-blocks game coming next.">
 <meta property="og:title" content="Aangan Games">
-<meta property="og:description" content="Classic Indian games in 3D, free in the browser. Play Chaupar Ludo with friends or the computer.">
-<meta property="og:image" content="https://parthajy.github.io/games/ludo/cover.jpg">
+<meta property="og:description" content="Classic Indian games in 3D, free in the browser. Play Moksha Patam (snakes and ladders) and Chaupar Ludo with friends or the computer.">
+<meta property="og:image" content="https://parthajy.github.io/games/snakes/cover.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +28,8 @@ nav a:not(.logo):hover{color:var(--ink)}
 h1{font-family:'Yatra One',serif;font-weight:400;font-size:52px;line-height:1.05;margin:0 0 16px;color:var(--brass)}
 .lede{font-size:19px;color:var(--mute);margin:0 0 28px;max-width:34em}
 .btn{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;color:#2a1a06;background:linear-gradient(#f0cf7a,#c7922f);box-shadow:inset 0 -3px 0 rgba(90,55,10,.45),0 6px 20px rgba(0,0,0,.45)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--brass)}
 .btn:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 .shot{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-1.2deg)}
 .shot img{display:block;width:100%;height:auto}
@@ -59,15 +61,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
 <body>
 <header class="hero">
   <div class="wrap">
-    <nav><a class="logo" href="./">Aangan</a><a href="#games">Games</a><a href="ludo/">Play Ludo</a></nav>
+    <nav><a class="logo" href="./">Aangan</a><a href="#games">Games</a><a href="snakes/">Moksha Patam</a><a href="ludo/">Ludo</a></nav>
     <div class="hgrid">
       <div>
         <h1>The games of every Indian courtyard, in 3D</h1>
-        <p class="lede">Ludo on a block-printed cloth board, with lacquered wooden pawns and a brass die thrown by hand. It's free in the browser, on phones and laptops, and there's nothing to install.</p>
-        <a class="btn" href="ludo/">Play Chaupar Ludo</a>
+        <p class="lede">Ludo on a block-printed cloth board, with lacquered wooden pawns and a brass die thrown by hand. Snakes and ladders on a giant courtyard board, where the players themselves walk the squares, climb the ladders and ride the cobras down. It's free in the browser, on phones and laptops, and there's nothing to install.</p>
+        <div class="cta"><a class="btn" href="snakes/">Play Moksha Patam</a><a class="btn alt" href="ludo/">Play Chaupar Ludo</a></div>
         <ul class="feats"><li>Play with friends online</li><li>Play against the computer</li><li>Pass and play on one device</li></ul>
       </div>
-      <a class="shot" href="ludo/" aria-label="Play Chaupar Ludo"><img src="ludo/cover.jpg" width="1200" height="630" alt="A Ludo board on a wooden table, with a hand wearing glass bangles rolling a brass die"></a>
+      <a class="shot" href="snakes/" aria-label="Play Moksha Patam"><img src="snakes/cover.jpg" width="1200" height="630" alt="A giant snakes and ladders board in a courtyard, with characters climbing painted ladders past cobras"></a>
     </div>
   </div>
 </header>
@@ -76,27 +78,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
   <section class="sec" id="games">
     <div class="wrap">
       <h2>Games</h2>
-      <p class="sub">Ludo is ready to play. More classics are on the way.</p>
+      <p class="sub">Two games are ready to play, and more classics are on the way.</p>
       <div class="grid">
         <a class="card" href="ludo/">
           <div class="art"><img src="ludo/cover.jpg" alt="" loading="lazy"></div>
           <div class="body"><h3>Chaupar Ludo</h3><p>Two to four players. Roll a six to leave home and race all four pawns to the centre.</p><span class="tag live">Play now</span></div>
         </a>
-        <div class="card">
-          <div class="art"><svg viewBox="0 0 160 100" aria-hidden="true">
-            <g fill="#efe2c3" stroke="#5b3b22" stroke-width="1.2">
-              <rect x="30" y="5" width="18" height="18"/><rect x="48" y="5" width="18" height="18" fill="#dc9e22"/><rect x="66" y="5" width="18" height="18"/><rect x="84" y="5" width="18" height="18" fill="#18765a"/><rect x="102" y="5" width="18" height="18"/>
-              <rect x="30" y="23" width="18" height="18" fill="#b02a2c"/><rect x="48" y="23" width="18" height="18"/><rect x="66" y="23" width="18" height="18" fill="#2c4b8e"/><rect x="84" y="23" width="18" height="18"/><rect x="102" y="23" width="18" height="18" fill="#dc9e22"/>
-              <rect x="30" y="41" width="18" height="18"/><rect x="48" y="41" width="18" height="18" fill="#18765a"/><rect x="66" y="41" width="18" height="18"/><rect x="84" y="41" width="18" height="18" fill="#b02a2c"/><rect x="102" y="41" width="18" height="18"/>
-              <rect x="30" y="59" width="18" height="18" fill="#2c4b8e"/><rect x="48" y="59" width="18" height="18"/><rect x="66" y="59" width="18" height="18" fill="#dc9e22"/><rect x="84" y="59" width="18" height="18"/><rect x="102" y="59" width="18" height="18" fill="#18765a"/>
-              <rect x="30" y="77" width="18" height="18"/><rect x="48" y="77" width="18" height="18" fill="#b02a2c"/><rect x="66" y="77" width="18" height="18"/><rect x="84" y="77" width="18" height="18" fill="#2c4b8e"/><rect x="102" y="77" width="18" height="18"/>
-            </g>
-            <g stroke="#7a4a1e" stroke-width="2.4"><line x1="42" y1="90" x2="58" y2="30"/><line x1="52" y1="92" x2="68" y2="32"/><line x1="45" y1="78" x2="55" y2="80"/><line x1="49" y1="64" x2="59" y2="66"/><line x1="53" y1="50" x2="63" y2="52"/><line x1="57" y1="36" x2="67" y2="38"/></g>
-            <path d="M110 14 C 90 25, 115 45, 92 55 S 85 80, 75 88" fill="none" stroke="#1f6d3a" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="110" cy="14" r="4.5" fill="#1f6d3a"/>
-          </svg></div>
-          <div class="body"><h3>Moksha Patam</h3><p>The original snakes and ladders, played on a hand-painted board of virtues and vices.</p><span class="tag">Coming soon</span></div>
-        </div>
+        <a class="card" href="snakes/">
+          <div class="art"><img src="snakes/cover.jpg" alt="" loading="lazy"></div>
+          <div class="body"><h3>Moksha Patam</h3><p>The original snakes and ladders on a giant courtyard board. Ladders of virtue lift you up, and snakes of vice carry you down.</p><span class="tag live">Play now</span></div>
+        </a>
         <div class="card">
           <div class="art"><svg viewBox="0 0 160 100" aria-hidden="true">
             <rect x="52" y="4" width="56" height="94" rx="16" fill="#2c3a4a" stroke="#0e141b" stroke-width="2"/>
@@ -128,7 +119,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
       <h2>Playing with friends</h2>
       <p class="sub">There are no accounts and no downloads.</p>
       <div class="how">
-        <div><b>Open the game</b><p>Open Chaupar Ludo and choose "Online with friends".</p></div>
+        <div><b>Open a game</b><p>Open Moksha Patam or Chaupar Ludo and choose "Online with friends".</p></div>
         <div><b>Share the room code</b><p>Send the code to your friends. They open the same page and type it in.</p></div>
         <div><b>Pick colours and play</b><p>Everyone taps a colour, and the computer can play any colours left empty. The first person in the room hosts it, so they keep the page open.</p></div>
       </div>

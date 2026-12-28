@@ -7,7 +7,7 @@ Play: https://parthajy.github.io/games/
 | Game | Status |
 |---|---|
 | [Chaupar Ludo](https://parthajy.github.io/games/ludo/) | Playable: pass-and-play, against the computer, or online with friends (peer-to-peer through PeerJS) |
-| Moksha Patam (Snakes & Ladders) | Coming soon |
+| [Moksha Patam](https://parthajy.github.io/games/snakes/) (Snakes & Ladders) | Playable: life-size characters on a giant courtyard board, with ladders, cobras, and online play |
 | Saanp (Snake) | Coming soon |
 | Mithai Drop (falling blocks) | Coming soon |
 
