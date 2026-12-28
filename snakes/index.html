@@ -50,6 +50,7 @@ h1{font-size:46px}h2{font-size:34px}
 .seat{display:flex;align-items:center;gap:10px;padding:6px 0;flex-wrap:wrap}
 .seat>i{width:22px;height:22px;border-radius:50%;background:var(--c);flex:none}
 .seat>b{width:64px;font-weight:600}
+.seat .nm{flex:1 1 100%;height:40px;margin:2px 0 4px 32px;padding:0 12px;border:1px solid var(--line);background:#1a0b2a;color:var(--ink);border-radius:10px;font:16px Mukta,sans-serif;width:auto}
 .seg{display:flex;gap:2px;background:#1a0b2a;border-radius:10px;padding:3px;margin-left:auto}
 .seg button{height:38px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:600 14px Mukta,sans-serif;cursor:pointer}
 .seg button.on{background:var(--gold);color:#3a1a00}
@@ -92,7 +93,7 @@ details ul{padding-left:20px;margin:6px 0}
 <claude-header>
   <span class="logo">Moksha Patam</span>
   <a class="hlink" href="https://parthajy.github.io/games/" target="_top">All games</a>
-  <button id="bCam">See board</button>
+  <button id="bCam">Follow player</button>
   <button id="bSound" aria-pressed="true">Sound on</button>
   <button id="bMenu">New game</button>
 </claude-header>
@@ -178,10 +179,10 @@ const SEATS=[
   {name:'Zoya',  col:'#00a6a6', style:'salwar',  skin:'#dba57c', top:'#00b3b3', bottom:'#7b2cbf', hair:'bun', girl:true},
   {name:'Kabir', col:'#43aa2b', style:'kurta',   skin:'#8a5939', top:'#4cb82f', bottom:'#fdf0d5', hair:'short'},
 ];
-const LADDERS={3:22,8:30,20:41,28:55,50:69,63:81,71:92};
-const SNAKES={17:4,34:12,47:26,62:43,74:53,88:67,95:75,99:78};
-const VIRTUE={3:'Faith',8:'Generosity',20:'Knowledge',28:'Kindness',50:'Humility',63:'Devotion',71:'Truth'};
-const VICE={17:'Laziness',34:'Anger',47:'Greed',62:'Jealousy',74:'Lying',88:'Pride',95:'Vanity',99:'Ego'};
+const LADDERS={3:22,8:30,11:33,20:41,28:55,36:58,45:66,50:69,57:77,63:81,71:92,79:98};
+const SNAKES={17:4,32:10,34:12,38:18,47:26,52:29,62:43,68:46,74:53,84:64,88:67,93:72,95:75,99:78};
+const VIRTUE={3:'Faith',8:'Generosity',11:'Patience',20:'Knowledge',28:'Kindness',36:'Courage',45:'Honesty',50:'Humility',57:'Wisdom',63:'Devotion',71:'Truth',79:'Compassion'};
+const VICE={17:'Laziness',32:'Envy',34:'Anger',38:'Selfishness',47:'Greed',52:'Cruelty',62:'Jealousy',68:'Gossip',74:'Lying',84:'Arrogance',88:'Pride',93:'Theft',95:'Vanity',99:'Ego'};
 const who=(G,c)=>G.nicks?.[c]||SEATS[c].name;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function newGame(players,extra={}){
@@ -585,12 +586,13 @@ function person(d,c){
     if (d.girl){ const bg=new THREE.Mesh(new THREE.TorusGeometry(.055,.012,6,16),gold); bg.rotation.x=Math.PI/2; bg.position.y=-.22; el.add(bg); }
     J['sh'+s]=sh; J['el'+s]=el;
   }
-  root.add(nameTag(d.name,d.col)); root.scale.setScalar(1.35);
+  const tag=nameTag(d.name,d.col); root.add(tag); root.scale.setScalar(1.5);
   root.traverse(o=>{ if (o.isMesh) o.castShadow=true; });
   scene.add(root);
-  return {root,J,mode:'idle',ph:Math.random()*6,yaw:0,face:true,c};
+  return {root,J,tag,mode:'idle',ph:Math.random()*6,yaw:0,face:true,c};
 }
 const chars=SEATS.map((d,c)=>person(d,c));
+function setTag(c,text){ const ch=chars[c]; ch.root.remove(ch.tag); ch.tag.material.map.dispose(); ch.tag.material.dispose(); ch.tag=nameTag(text,SEATS[c].col); ch.root.add(ch.tag); }
 const lerp=(a,b,k)=>a+(b-a)*k;
 function pose(ch,dt,now){
   const J=ch.J, t=now/1000+ch.ph, k=1-Math.exp(-dt*14);
@@ -689,7 +691,7 @@ $('bSound').onclick=()=>{ soundOn=!soundOn; try{ localStorage.setItem('aangan.so
 $('bSound').textContent=soundOn?'Sound on':'Muted';
 
 /* ================= camera ================= */
-let follow=true, focusObj=null;
+let follow=false, focusObj=null;
 const OVER=new V3(0,0,0);
 function resize(){ const r=cv.parentElement.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/Math.max(1,r.height); camera.updateProjectionMatrix(); }
 const ro=new ResizeObserver(resize); ro.observe(cv.parentElement); resize();
@@ -699,9 +701,10 @@ function setCam(dist,ms=900){
   const off=new V3().subVectors(camera.position,controls.target), d0=off.length();
   return tween(ms,t=>{ const e=ease(t); off.setLength(d0+(dist-d0)*e); camera.position.copy(controls.target).add(off); });
 }
+function overview(ms=900){ focusObj=null; const t0=controls.target.clone(); tween(ms,t=>{ const nt=t0.clone().lerp(OVER,ease(t)), d=nt.sub(controls.target); controls.target.add(d); camera.position.add(d); }); return setCam(overDist(),ms); }
 $('bCam').onclick=()=>{
   follow=!follow; $('bCam').textContent=follow?'See board':'Follow';
-  if (!follow){ focusObj=null; const t0=controls.target.clone(); tween(900,t=>{ const nt=t0.clone().lerp(OVER,ease(t)), d=nt.sub(controls.target); controls.target.add(d); camera.position.add(d); }); setCam(overDist()); }
+  if (!follow) overview();
   else { if (G) focusObj=chars[G.turn].root; setCam(camera.aspect<.8?30:22); }
 };
 
@@ -738,7 +741,7 @@ function updateHUD(){
   const can=humanTurn(), r=$('roll');
   r.disabled=!can; r.textContent=can?'Roll':G.phase==='over'?'Game over':busy?'Moving…':isBot(G.turn)?'Thinking…':'Waiting…';
   const humans=G.players.filter(p=>p==='human').length;
-  $('hint').textContent=can?(mode==='online'||humans===1?'Your turn. Tap the die or press Roll.':`${SEATS[G.turn].name}'s turn. Tap the die or press Roll.`):'';
+  $('hint').textContent=can?(mode==='online'||humans===1?'Your turn. Tap the die or press Roll.':`${who(G,G.turn)}'s turn. Tap the die or press Roll.`):'';
   $('dock').style.borderColor=can?SEATS[G.turn].col:'';
   $('face').innerHTML=dieSVG(G.dice);
   rollHint=can;
@@ -806,7 +809,8 @@ function begin(state,m){
   chars.forEach(ch=>{ ch.mode='idle'; ch.face=true; });
   settleAll(G,0);
   controls.autoRotate=false;
-  follow=true; $('bCam').textContent='See board'; focusObj=chars[G.turn].root; setCam(camera.aspect<.8?30:20,1200);
+  chars.forEach((ch,c)=>setTag(c,who(G,c)));
+  if (follow){ focusObj=chars[G.turn].root; setCam(camera.aspect<.8?30:20,1200); } else overview(1200);
   save(); schedule();
 }
 function showWin(){
@@ -830,14 +834,17 @@ addEventListener('keydown',e=>{ if (e.target.closest?.('input,button,summary')||
 
 /* ================= menu ================= */
 const localSeats=['human','cpu','off','off'];
+let localNames=['','','',''];
+try{ const n=JSON.parse(localStorage.getItem('snakes.names')||'null'); if (Array.isArray(n)&&n.length===4) localNames=n.map(x=>typeof x==='string'?x.slice(0,16):''); }catch{}
 function renderSeatRows(){
-  $('seatRows').innerHTML=SEATS.map((s,c)=>`<div class="seat"><i style="--c:${s.col}"></i><b>${s.name}</b><div class="seg">${[['human','Player'],['cpu','Computer'],['off','Off']].map(([v,l])=>`<button data-c="${c}" data-v="${v}" class="${localSeats[c]===v?'on':''}">${l}</button>`).join('')}</div></div>`).join('');
+  $('seatRows').innerHTML=SEATS.map((s,c)=>`<div class="seat"><i style="--c:${s.col}"></i><b>${s.name}</b><div class="seg">${[['human','Player'],['cpu','Computer'],['off','Off']].map(([v,l])=>`<button data-c="${c}" data-v="${v}" class="${localSeats[c]===v?'on':''}">${l}</button>`).join('')}</div>${localSeats[c]!=='off'?`<input type="text" class="nm" data-c="${c}" maxlength="16" placeholder="Rename ${s.name} (optional)" aria-label="Name for ${s.name}" value="${esc(localNames[c])}">`:''}</div>`).join('');
 }
+$('seatRows').oninput=e=>{ const t=e.target; if (!t.classList?.contains('nm')) return; localNames[+t.dataset.c]=cleanNick(t.value); try{ localStorage.setItem('snakes.names',JSON.stringify(localNames)); }catch{} };
 $('seatRows').onclick=e=>{ const b=e.target.closest('button'); if (!b) return; localSeats[+b.dataset.c]=b.dataset.v; renderSeatRows(); $('localErr').hidden=true; };
 $('bStart').onclick=()=>{
   ac();
   if (!localSeats.includes('human')||localSeats.filter(s=>s!=='off').length<2){ $('localErr').textContent=localSeats.includes('human')?'Choose at least two characters.':'Make at least one character a player.'; $('localErr').hidden=false; return; }
-  begin(newGame(localSeats),'local');
+  begin(newGame(localSeats,{nicks:localSeats.map((s,c)=>s!=='off'&&localNames[c]?localNames[c]:null)}),'local');
 };
 function openMenu(){ menuOpen=true; $('menu').hidden=false; $('bBack').hidden=!G; clearTimeout(botT); }
 function closeMenu(){ menuOpen=false; $('menu').hidden=true; }
@@ -937,7 +944,7 @@ async function joinRoom(){
   const nick=cleanNick($('nick').value)||'Player'; try{ localStorage.setItem('aangan.nick',nick); }catch{}
   $('bJoin').disabled=true;
   try{ if (net) await net.leave(); net=room?await room.join('snakes-'+code):await peerRoom(code); }
-  catch(e){ $('onNote').textContent='Could not join that room. Try again in a moment.'; $('onNote').hidden=false; $('bJoin').disabled=false; return; }
+  catch(e){ $('onNote').textContent='Could not connect. Check the room code, and that the host still has the game open. If it keeps failing, switch between Wi-Fi and mobile data and try again.'; $('onNote').hidden=false; $('bJoin').disabled=false; return; }
   $('bJoin').disabled=false;
   net.on('act',onAct);
   net.on('sync',m=>{ if (!m.sameTab&&G&&mode==='online'&&present()[0]===myPeer()) sendState(); });
@@ -988,6 +995,7 @@ function loop(){
     S.tongue.scale.z=Math.max(0,Math.sin(ts*5+S.ph*3))>.8?1:.05;
   }
   kites.forEach(k=>{ const u=k.userData; k.position.set(u.x+Math.sin(ts*.3+u.ph)*4,u.y+Math.sin(ts*.7+u.ph)*1.5,u.z+Math.cos(ts*.25+u.ph)*3); k.rotation.set(0,Math.atan2(-k.position.x,-k.position.z),Math.sin(ts*1.3+u.ph)*.25); });
+  chars.forEach(ch=>{ const k=Math.min(2.8,Math.max(1,camera.position.distanceTo(ch.root.position)/24)); ch.tag.scale.set(2.4*k,.68*k,1); ch.tag.position.y=2.45+(k-1)*.35; });
   stepConf(dt);
   dieRing.visible=rollHint&&!busy; if (dieRing.visible){ dieRing.position.set(die.position.x,die.position.y-DS/2+.03,die.position.z); dieRing.scale.setScalar(1+.08*Math.sin(now*.006)); }
   if (follow&&focusObj){ const p=focusObj.position, d=new V3(p.x-controls.target.x,p.y+.8-controls.target.y,p.z-controls.target.z).multiplyScalar(Math.min(1,dt*3)); controls.target.add(d); camera.position.add(d); }
